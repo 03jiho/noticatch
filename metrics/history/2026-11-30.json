@@ -1,0 +1,475 @@
+{
+  "generated_at": "2026-11-30T06:23:36+00:00",
+  "repo": "03jiho/noticatch",
+  "window_days": 30,
+  "deploy_workflow": "deploy-pages.yml",
+  "metrics": {
+    "deployment_frequency": {
+      "successful_deploys": 28,
+      "per_week": 6.53
+    },
+    "lead_time_for_changes": {
+      "median_h": 0.05,
+      "samples": 60
+    },
+    "change_failure_rate": {
+      "rate": 0.097,
+      "failed": 3,
+      "total": 31
+    },
+    "mttr": {
+      "median_h": 0.35,
+      "samples": 2
+    }
+  },
+  "levels": {
+    "deployment_frequency": "High",
+    "lead_time_for_changes": "Elite",
+    "change_failure_rate": "Elite",
+    "mttr": "Elite"
+  },
+  "weekly": [
+    {
+      "week": "2026-W42",
+      "start": "2026-10-12",
+      "deploys": 0,
+      "failed": 0,
+      "lead_time_median_h": null,
+      "change_failure_rate": null,
+      "mttr_median_h": null
+    },
+    {
+      "week": "2026-W43",
+      "start": "2026-10-19",
+      "deploys": 0,
+      "failed": 0,
+      "lead_time_median_h": null,
+      "change_failure_rate": null,
+      "mttr_median_h": null
+    },
+    {
+      "week": "2026-W44",
+      "start": "2026-10-26",
+      "deploys": 0,
+      "failed": 0,
+      "lead_time_median_h": null,
+      "change_failure_rate": null,
+      "mttr_median_h": null
+    },
+    {
+      "week": "2026-W45",
+      "start": "2026-11-02",
+      "deploys": 3,
+      "failed": 0,
+      "lead_time_median_h": 0.01,
+      "change_failure_rate": 0.0,
+      "mttr_median_h": null
+    },
+    {
+      "week": "2026-W46",
+      "start": "2026-11-09",
+      "deploys": 13,
+      "failed": 0,
+      "lead_time_median_h": 0.01,
+      "change_failure_rate": 0.0,
+      "mttr_median_h": null
+    },
+    {
+      "week": "2026-W47",
+      "start": "2026-11-16",
+      "deploys": 0,
+      "failed": 0,
+      "lead_time_median_h": null,
+      "change_failure_rate": null,
+      "mttr_median_h": null
+    },
+    {
+      "week": "2026-W48",
+      "start": "2026-11-23",
+      "deploys": 12,
+      "failed": 3,
+      "lead_time_median_h": 0.51,
+      "change_failure_rate": 0.2,
+      "mttr_median_h": 0.35
+    },
+    {
+      "week": "2026-W49",
+      "start": "2026-11-30",
+      "deploys": 0,
+      "failed": 0,
+      "lead_time_median_h": null,
+      "change_failure_rate": null,
+      "mttr_median_h": null
+    }
+  ],
+  "deployments": [
+    {
+      "run_id": 41974353670,
+      "sha": "e4a1dad",
+      "conclusion": "success",
+      "created_at": "2026-11-05T05:29:48Z",
+      "finished_at": "2026-11-05T05:30:21Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/41974353670"
+    },
+    {
+      "run_id": 41974956004,
+      "sha": "3902527",
+      "conclusion": "success",
+      "created_at": "2026-11-05T05:35:20Z",
+      "finished_at": "2026-11-05T05:35:40Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/41974956004"
+    },
+    {
+      "run_id": 42555273978,
+      "sha": "0a026c6",
+      "conclusion": "success",
+      "created_at": "2026-11-09T03:14:21Z",
+      "finished_at": "2026-11-09T03:14:38Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42555273978"
+    },
+    {
+      "run_id": 42555651326,
+      "sha": "8475032",
+      "conclusion": "success",
+      "created_at": "2026-11-09T03:18:16Z",
+      "finished_at": "2026-11-09T03:18:33Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42555651326"
+    },
+    {
+      "run_id": 42555809988,
+      "sha": "7b8ddb6",
+      "conclusion": "success",
+      "created_at": "2026-11-09T03:19:59Z",
+      "finished_at": "2026-11-09T03:20:16Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42555809988"
+    },
+    {
+      "run_id": 42555941029,
+      "sha": "55c0579",
+      "conclusion": "success",
+      "created_at": "2026-11-09T03:21:20Z",
+      "finished_at": "2026-11-09T03:21:38Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42555941029"
+    },
+    {
+      "run_id": 42556170649,
+      "sha": "01d9413",
+      "conclusion": "success",
+      "created_at": "2026-11-09T03:23:49Z",
+      "finished_at": "2026-11-09T03:24:07Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42556170649"
+    },
+    {
+      "run_id": 42556629631,
+      "sha": "0801ac6",
+      "conclusion": "success",
+      "created_at": "2026-11-09T03:28:55Z",
+      "finished_at": "2026-11-09T03:29:14Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42556629631"
+    },
+    {
+      "run_id": 42629708769,
+      "sha": "2f0195b",
+      "conclusion": "success",
+      "created_at": "2026-11-09T13:55:14Z",
+      "finished_at": "2026-11-09T13:55:45Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42629708769"
+    },
+    {
+      "run_id": 42629765842,
+      "sha": "950cb94",
+      "conclusion": "success",
+      "created_at": "2026-11-09T13:55:37Z",
+      "finished_at": "2026-11-09T13:56:36Z",
+      "lead_times_h": [
+        0.02
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42629765842"
+    },
+    {
+      "run_id": 42630433650,
+      "sha": "450f507",
+      "conclusion": "success",
+      "created_at": "2026-11-09T14:00:11Z",
+      "finished_at": "2026-11-09T14:00:33Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42630433650"
+    },
+    {
+      "run_id": 42631104280,
+      "sha": "fe973f2",
+      "conclusion": "success",
+      "created_at": "2026-11-09T14:04:27Z",
+      "finished_at": "2026-11-09T14:05:48Z",
+      "lead_times_h": [
+        0.02
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42631104280"
+    },
+    {
+      "run_id": 42662933042,
+      "sha": "1faa5d4",
+      "conclusion": "success",
+      "created_at": "2026-11-09T17:16:03Z",
+      "finished_at": "2026-11-09T17:16:23Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42662933042"
+    },
+    {
+      "run_id": 42663377133,
+      "sha": "8509e28",
+      "conclusion": "success",
+      "created_at": "2026-11-09T17:18:50Z",
+      "finished_at": "2026-11-09T17:19:22Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42663377133"
+    },
+    {
+      "run_id": 42664078958,
+      "sha": "dc3f9a8",
+      "conclusion": "success",
+      "created_at": "2026-11-09T17:23:05Z",
+      "finished_at": "2026-11-09T17:23:26Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/42664078958"
+    },
+    {
+      "run_id": 45635779540,
+      "sha": "f5d392f",
+      "conclusion": "success",
+      "created_at": "2026-11-25T14:35:45Z",
+      "finished_at": "2026-11-25T14:38:53Z",
+      "lead_times_h": [
+        0.05
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45635779540"
+    },
+    {
+      "run_id": 45638791625,
+      "sha": "e2a8f50",
+      "conclusion": "success",
+      "created_at": "2026-11-25T14:52:18Z",
+      "finished_at": "2026-11-25T14:52:53Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45638791625"
+    },
+    {
+      "run_id": 45639253768,
+      "sha": "d936520",
+      "conclusion": "failure",
+      "created_at": "2026-11-25T14:54:50Z",
+      "finished_at": "2026-11-25T14:55:12Z",
+      "lead_times_h": [],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45639253768"
+    },
+    {
+      "run_id": 45641674348,
+      "sha": "6fd7d2e",
+      "conclusion": "success",
+      "created_at": "2026-11-25T15:07:55Z",
+      "finished_at": "2026-11-25T15:08:40Z",
+      "lead_times_h": [
+        0.23,
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45641674348"
+    },
+    {
+      "run_id": 45644299646,
+      "sha": "97b1f4e",
+      "conclusion": "success",
+      "created_at": "2026-11-25T15:21:49Z",
+      "finished_at": "2026-11-25T15:22:12Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45644299646"
+    },
+    {
+      "run_id": 45645068618,
+      "sha": "78ff1b5",
+      "conclusion": "success",
+      "created_at": "2026-11-25T15:25:50Z",
+      "finished_at": "2026-11-25T15:26:40Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45645068618"
+    },
+    {
+      "run_id": 45646917870,
+      "sha": "28ceb38",
+      "conclusion": "success",
+      "created_at": "2026-11-25T15:35:38Z",
+      "finished_at": "2026-11-25T15:36:29Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45646917870"
+    },
+    {
+      "run_id": 45647697377,
+      "sha": "98e6bc4",
+      "conclusion": "success",
+      "created_at": "2026-11-25T15:39:51Z",
+      "finished_at": "2026-11-25T15:40:21Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45647697377"
+    },
+    {
+      "run_id": 45649425980,
+      "sha": "406864d",
+      "conclusion": "failure",
+      "created_at": "2026-11-25T15:53:03Z",
+      "finished_at": "2026-11-25T15:54:28Z",
+      "lead_times_h": [],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45649425980"
+    },
+    {
+      "run_id": 45651012781,
+      "sha": "20be7de",
+      "conclusion": "failure",
+      "created_at": "2026-11-25T16:05:58Z",
+      "finished_at": "2026-11-25T16:07:30Z",
+      "lead_times_h": [],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45651012781"
+    },
+    {
+      "run_id": 45652834366,
+      "sha": "8b17eba",
+      "conclusion": "success",
+      "created_at": "2026-11-25T16:21:00Z",
+      "finished_at": "2026-11-25T16:21:51Z",
+      "lead_times_h": [
+        0.66,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.64,
+        0.64,
+        0.64,
+        0.63,
+        0.63,
+        0.63,
+        0.63,
+        0.63,
+        0.61,
+        0.6,
+        0.6,
+        0.59,
+        0.54,
+        0.48,
+        0.27,
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45652834366"
+    },
+    {
+      "run_id": 45657264582,
+      "sha": "91132a7",
+      "conclusion": "success",
+      "created_at": "2026-11-25T16:44:55Z",
+      "finished_at": "2026-11-25T16:45:39Z",
+      "lead_times_h": [
+        0.12,
+        0.08,
+        0.08,
+        0.05,
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45657264582"
+    },
+    {
+      "run_id": 45660104505,
+      "sha": "8f92b74",
+      "conclusion": "success",
+      "created_at": "2026-11-25T17:00:44Z",
+      "finished_at": "2026-11-25T17:01:06Z",
+      "lead_times_h": [
+        0.1,
+        0.05,
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45660104505"
+    },
+    {
+      "run_id": 45661043306,
+      "sha": "832aedb",
+      "conclusion": "success",
+      "created_at": "2026-11-25T17:05:47Z",
+      "finished_at": "2026-11-25T17:06:09Z",
+      "lead_times_h": [
+        0.02,
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45661043306"
+    },
+    {
+      "run_id": 45662438520,
+      "sha": "2a2ab3e",
+      "conclusion": "success",
+      "created_at": "2026-11-25T17:13:24Z",
+      "finished_at": "2026-11-25T17:14:07Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/45662438520"
+    }
+  ],
+  "recoveries": [
+    {
+      "source": "failed_deploy",
+      "opened": "2026-11-25T14:54:50+00:00",
+      "hours": 0.23
+    },
+    {
+      "source": "failed_deploy",
+      "opened": "2026-11-25T15:53:03+00:00",
+      "hours": 0.48
+    }
+  ]
+}
