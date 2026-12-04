@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T16:58:00+00:00",
+  "generated_at": "2026-12-04T22:15:18+00:00",
   "repo": "03jiho/noticatch",
   "sprints": [
     {
@@ -358,7 +358,7 @@
         {
           "date": "2026-12-05",
           "ideal": 4.92,
-          "remaining": null
+          "remaining": 14
         },
         {
           "date": "2026-12-06",
