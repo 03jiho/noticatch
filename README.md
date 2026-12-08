@@ -391,3 +391,12 @@ LLM 페르소나 10명의 시나리오를 테스트 코드로 평가하고(결�
 검증: `python3 .claude/skills/lean-prd/scripts/validate_prd.py docs/prd`
 
 한계: 사용자 반응 데이터가 없고(공개 공지로 추출 정확도만 측정), 호출은 클라우드 세션에서 했음
+
+## 19. 체험판 (데모)
+
+링크 하나로 써 볼 수 있는 체험 화면: https://03jiho.github.io/noticatch/demo.html
+
+- 키워드(포함/제외)로 샘플 공지를 거르고, 마감일 **후보**와 원문 줄을 함께 보고, 캘린더 파일(`.ics`)을 받을 수 있다.
+- **샘플 데이터다.** 공개 학교 게시판 공지에서 마감일 줄만 발췌한 19건이며 실시간 수집이 아니다. 마감일은 추출기가 읽은 후보라 틀릴 수 있다(공지 19건 중 3건이 틀렸다: `docs/prd/11-bml-log.md` Cycle 1).
+- 데이터 갱신: `python3 scripts/build_demo_data.py` (테스트가 최신 여부를 검사한다)
+
