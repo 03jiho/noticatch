@@ -25,7 +25,7 @@ def make_fetch(calls: list[str], fail: set[str] | None = None):
         calls.append(url)
         if fail and url in fail:
             raise crawl_board.FetchError(url)
-        return LIST_HTML if url == crawl_board.LIST_URL else VIEW_HTML
+        return VIEW_HTML if "mode=view" in url else LIST_HTML
 
     return fetch
 
@@ -34,7 +34,7 @@ def test_crawl_reads_new_posts_and_extracts_candidate():
     calls: list[str] = []
     items = crawl_board.crawl(make_fetch(calls), TODAY, [], no_sleep)
     assert len(items) == 2
-    assert calls[0] == crawl_board.LIST_URL and len(calls) == 3
+    assert calls[0] == crawl_board.LIST_URL and len(calls) == 4  # 목록 2페이지 + 새 글 2건
     assert {i["candidate"] for i in items} == {"2026-12-19"}
     by_pinned = {i["pinned"]: i for i in items}
     assert by_pinned[False]["evidence"].startswith("[장학]")  # 제목에 날짜가 있으면 제목이 근거
@@ -47,7 +47,7 @@ def test_already_known_posts_are_not_requested_again():
     first = crawl_board.crawl(make_fetch([]), TODAY, [], no_sleep)
     calls: list[str] = []
     again = crawl_board.crawl(make_fetch(calls), TODAY, first, no_sleep)
-    assert calls == [crawl_board.LIST_URL]
+    assert calls == [crawl_board.LIST_URL, f"{crawl_board.LIST_URL}&page=2"]
     assert again == first
 
 
@@ -120,7 +120,7 @@ def test_old_posts_are_skipped_and_pruned():
     calls: list[str] = []
     far_future = date(2027, 6, 1)  # fixture 글(2026-11~12)이 모두 90일보다 오래됨
     assert crawl_board.crawl(make_fetch(calls), far_future, [], no_sleep) == []
-    assert calls == [crawl_board.LIST_URL]  # 본문은 요청하지 않는다
+    assert calls[0] == crawl_board.LIST_URL and all("view" not in c for c in calls)  # 본문은 요청하지 않는다
     stale = {"url": "u", "title": "t", "posted": "2020-01-01", "pinned": True, "candidate": None, "evidence": ""}
     assert crawl_board.crawl(make_fetch([]), TODAY, [stale], no_sleep)[-1]["url"] != "u"
 
@@ -132,3 +132,9 @@ def test_candidate_equal_to_posted_date_is_dropped(monkeypatch):
     items = crawl_board.crawl(make_fetch([]), TODAY, [], no_sleep)
     dropped = next(i for i in items if i["posted"] == same_day.isoformat())
     assert dropped["candidate"] is None and dropped["evidence"] == ""
+
+
+def test_second_page_failure_is_not_fatal():
+    page2 = f"{crawl_board.LIST_URL}&page=2"
+    items = crawl_board.crawl(make_fetch([], {page2}), TODAY, [], no_sleep)
+    assert len(items) == 2
