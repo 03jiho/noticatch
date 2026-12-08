@@ -1,4 +1,4 @@
-# 학과 공지 게시판을 하루 두 번 읽어 data/board.json 을 갱신한다.
+# 학과 공지 게시판을 하루 두 번 읽어 dashboard/board-data.json 을 갱신하고 Pages 를 다시 배포한다.
 # 허락 범위와 수집 원칙: docs/board-access.md
 # 멈추려면 data/CRAWL_DISABLED 파일을 만든다(스크립트가 아무것도 요청하지 않고 끝낸다).
 name: Crawl board
@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # 갱신 뒤 배포 워크플로를 직접 실행한다(봇 커밋은 push 이벤트를 일으키지 않는다)
 
 concurrency:
   group: crawl-board
@@ -35,11 +36,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/board.json
+          git add dashboard/board-data.json
           if git diff --cached --quiet; then
             echo "변경 없음"
           else
             git commit -m "chore(board): 공지 목록 자동 갱신 [skip ci]"
             git pull --rebase origin main
             git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+        id: commit
+
+      - name: Redeploy Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-pages.yml --ref main

@@ -57,3 +57,20 @@ def test_keywords_module_is_a_verbatim_copy_of_the_package():
 def test_node_unit_tests_for_ics_library():
     out = subprocess.run(["node", "--test", str(DASH / "test" / "demo-lib.test.mjs")], capture_output=True, text=True, encoding="utf-8")
     assert out.returncode == 0, out.stdout + out.stderr
+
+
+def test_board_page_disclaims_candidates_and_uses_relative_paths():
+    html = (DASH / "board.html").read_text(encoding="utf-8")
+    for needed in ("개발 중인 학생 프로젝트", "후보", "틀릴 수 있습니다", "원문"):
+        assert needed in html
+    assert build_pages_site.check_relative_links(html) == []
+    js = (DASH / "board.js").read_text(encoding="utf-8")
+    assert 'fetch("board-data.json")' in js
+
+
+def test_board_data_has_only_the_fields_the_page_needs():
+    data = json.loads((DASH / "board-data.json").read_text(encoding="utf-8"))
+    assert {"updated", "source", "items"} <= data.keys()
+    for item in data["items"]:
+        assert set(item) == {"url", "title", "posted", "pinned", "candidate", "evidence"}
+        assert len(item["evidence"]) <= 120  # 원문 전체를 싣지 않는다
