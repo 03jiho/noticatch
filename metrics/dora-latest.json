@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-08T08:44:49+00:00",
+  "generated_at": "2026-12-08T08:58:31+00:00",
   "repo": "03jiho/noticatch",
   "window_days": 30,
   "deploy_workflow": "deploy-pages.yml",
   "metrics": {
     "deployment_frequency": {
-      "successful_deploys": 30,
-      "per_week": 7.0
+      "successful_deploys": 31,
+      "per_week": 7.23
     },
     "lead_time_for_changes": {
       "median_h": 0.05,
-      "samples": 62
+      "samples": 63
     },
     "change_failure_rate": {
-      "rate": 0.091,
+      "rate": 0.088,
       "failed": 3,
-      "total": 33
+      "total": 34
     },
     "mttr": {
       "median_h": 0.35,
@@ -95,7 +95,7 @@
     {
       "week": "2026-W50",
       "start": "2026-12-07",
-      "deploys": 5,
+      "deploys": 6,
       "failed": 0,
       "lead_time_median_h": 0.01,
       "change_failure_rate": 0.0,
@@ -103,17 +103,6 @@
     }
   ],
   "deployments": [
-    {
-      "run_id": 42555941029,
-      "sha": "55c0579",
-      "conclusion": "success",
-      "created_at": "2026-11-09T03:21:20Z",
-      "finished_at": "2026-11-09T03:21:38Z",
-      "lead_times_h": [
-        0.01
-      ],
-      "url": "https://github.com/03jiho/noticatch/actions/runs/42555941029"
-    },
     {
       "run_id": 42556170649,
       "sha": "01d9413",
@@ -458,6 +447,17 @@
         0.01
       ],
       "url": "https://github.com/03jiho/noticatch/actions/runs/48022430153"
+    },
+    {
+      "run_id": 48024596483,
+      "sha": "d56f07f",
+      "conclusion": "success",
+      "created_at": "2026-12-08T08:58:00Z",
+      "finished_at": "2026-12-08T08:58:21Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/48024596483"
     }
   ],
   "recoveries": [
