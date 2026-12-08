@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.request
 from collections.abc import Callable
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.error import URLError
 
@@ -31,6 +31,7 @@ DISABLE_FLAG = ROOT / "data" / "CRAWL_DISABLED"
 USER_AGENT = "NotiCatchBot/0.1 (+https://github.com/03jiho/noticatch; student project)"
 MAX_NEW = 10  # 한 번에 새로 가져올 글 수 상한
 KEEP = 200  # 저장해 둘 글 수 상한
+MAX_AGE_DAYS = 90  # 이보다 오래된 글은 가져오지도 저장하지도 않는다(고정된 옛 공지 제외)
 DELAY_SECONDS = 3.0
 ATTEMPTS = 2
 
@@ -72,12 +73,18 @@ def find_candidate(title: str, body: str, ref: date) -> tuple[date | None, str]:
     return None, ""
 
 
+def is_recent(posted: date | None, today: date) -> bool:
+    return posted is None or posted >= today - timedelta(days=MAX_AGE_DAYS)
+
+
 def crawl(fetch: Fetch, today: date, known: list[dict], sleep: Callable[[float], None] = time.sleep) -> list[dict]:
     """새 글만 본문까지 읽어 known 에 합친 목록을 돌려준다. 목록을 못 받으면 FetchError."""
     listing = parse_list(fetch_with_retry(fetch, LIST_URL, sleep))
     seen = {item["url"] for item in known}
-    fresh = [item for item in listing if item.url not in seen][:MAX_NEW]
-    merged = list(known)
+    recent = [item for item in listing if is_recent(item.posted, today)]
+    recent.sort(key=lambda item: item.posted or today, reverse=True)  # 고정글이 앞에 와도 최신 글부터
+    fresh = [item for item in recent if item.url not in seen][:MAX_NEW]
+    merged = [it for it in known if is_recent(date.fromisoformat(it["posted"]) if it["posted"] else None, today)]
     for item in fresh:
         sleep(DELAY_SECONDS)
         try:
@@ -86,6 +93,8 @@ def crawl(fetch: Fetch, today: date, known: list[dict], sleep: Callable[[float],
             print(f"건너뜀(다음 실행에서 다시 시도): {exc}", file=sys.stderr)
             continue
         candidate, evidence = find_candidate(item.title, body, item.posted or today)
+        if candidate is not None and candidate == item.posted:
+            candidate, evidence = None, ""  # 글 올린 날과 같은 날짜는 마감이 아니라 작성일일 가능성이 높다
         merged.append(
             {
                 "url": item.url,
