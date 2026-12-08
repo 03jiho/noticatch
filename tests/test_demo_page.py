@@ -74,3 +74,22 @@ def test_board_data_has_only_the_fields_the_page_needs():
     for item in data["items"]:
         assert set(item) == {"url", "title", "posted", "pinned", "candidate", "evidence"}
         assert len(item["evidence"]) <= 120  # 원문 전체를 싣지 않는다
+
+
+def test_board_assets_exist_and_are_wired_with_relative_paths():
+    html = (DASH / "board.html").read_text(encoding="utf-8")
+    assert 'href="board.css"' in html and 'src="board.js"' in html
+    for name in ("board.css", "board-lib.js"):
+        assert (DASH / name).is_file()
+    js = (DASH / "board.js").read_text(encoding="utf-8")
+    assert 'from "./board-lib.js"' in js and "textContent" in js
+    assert "innerHTML" not in js  # 공지 제목은 학교 사이트의 글이라 HTML로 넣지 않는다
+    css = (DASH / "board.css").read_text(encoding="utf-8")
+    assert "prefers-color-scheme: dark" in css and "prefers-reduced-motion" in css
+    assert "url(/" not in css  # PR 프리뷰는 하위 경로에서 서비스된다
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node 가 필요하다")
+def test_node_unit_tests_for_board_lib():
+    out = subprocess.run(["node", "--test", str(DASH / "test" / "board-lib.test.mjs")], capture_output=True, text=True, encoding="utf-8")
+    assert out.returncode == 0, out.stdout + out.stderr
