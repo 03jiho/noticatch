@@ -23,9 +23,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from noticatch.board import BOARD_URL, parse_list, parse_view_body  # noqa: E402
-from noticatch.deadlines import extract_deadline  # noqa: E402
+from noticatch.deadlines_v2 import extract_deadline_v2  # noqa: E402
 
 LIST_URL = f"{BOARD_URL}?mCode=MN044"
+EXTRACTOR = "v2"  # 추출 규칙을 바꾸면 올려서, 저장된 글을 새 규칙으로 다시 읽게 한다
 OUT = ROOT / "dashboard" / "board-data.json"
 DISABLE_FLAG = ROOT / "data" / "CRAWL_DISABLED"
 USER_AGENT = "NotiCatchBot/0.1 (+https://github.com/03jiho/noticatch; student project)"
@@ -66,12 +67,8 @@ def fetch_with_retry(fetch: Fetch, url: str, sleep: Callable[[float], None]) -> 
 
 
 def find_candidate(title: str, body: str, ref: date) -> tuple[date | None, str]:
-    """제목과 본문 줄을 차례로 보며 마감일 후보와 그 줄을 찾는다."""
-    for line in [title, *body.splitlines()]:
-        found = extract_deadline(line, ref)
-        if found is not None:
-            return found, line[:120]
-    return None, ""
+    """제목과 본문 전체를 보고 마감일 후보와 근거 토막을 고른다(2판 추출기)."""
+    return extract_deadline_v2(title, body, ref)
 
 
 def is_recent(posted: date | None, today: date) -> bool:
@@ -101,8 +98,6 @@ def crawl(fetch: Fetch, today: date, known: list[dict], sleep: Callable[[float],
             print(f"건너뜀(다음 실행에서 다시 시도): {exc}", file=sys.stderr)
             continue
         candidate, evidence = find_candidate(item.title, body, item.posted or today)
-        if candidate is not None and candidate == item.posted:
-            candidate, evidence = None, ""  # 글 올린 날과 같은 날짜는 마감이 아니라 작성일일 가능성이 높다
         merged.append(
             {
                 "url": item.url,
@@ -118,14 +113,17 @@ def crawl(fetch: Fetch, today: date, known: list[dict], sleep: Callable[[float],
 
 
 def render(items: list[dict], now: datetime) -> str:
-    doc = {"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "source": LIST_URL, "items": items}
+    doc = {"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "source": LIST_URL, "extractor": EXTRACTOR, "items": items}
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
 
 
 def load_known(path: Path = OUT) -> list[dict]:
     if not path.exists():
         return []
-    return json.loads(path.read_text(encoding="utf-8")).get("items", [])
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if doc.get("extractor") != EXTRACTOR:
+        return []  # 다른 규칙으로 읽은 결과는 버리고 다시 읽는다
+    return doc.get("items", [])
 
 
 def main() -> int:
