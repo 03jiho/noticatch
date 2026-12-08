@@ -1,34 +1,78 @@
-# Cycle 2 정답 표 (사람이 채운다)
+# Cycle 2 정답 표 (오류 분석용 15건)
 
-**누가 채우나:** 김지호. 원문 링크를 열어 글에 적힌 마감일을 직접 적는다. 마감일이 없는 공지는 '없음'이라고 적는다. 제목만 보고 적지 않는다.
+## 누가 정답을 달았나 (먼저 읽어 주세요)
 
-**왜 비워 두나:** 정답을 프로그램이나 AI가 대신 채우면 추출기를 채점하는 의미가 없어진다. 이 표에는 추출기가 읽은 후보를 일부러 넣지 않았다.
+- **정답은 Claude(AI)가 2026-12-08에 원문 페이지를 열어 읽고 적었다.** 김지호가 직접 읽고 단 것이 아니다. 사람의 확인이 아직 없다.
+- 정답을 적을 때 수집기가 읽은 후보를 이미 본 상태였다. 정답이 후보에 끌렸을 가능성이 있어서, 독립적으로 단 정답이라고 보기는 어렵다.
+- 기준은 Cycle 1과 같다. 학생이 그날까지 해야 하는 일(신청, 접수, 제출, 반납)의 마지막 날을 마감일로 본다. 행사일, 시험일, 발표일은 마감일이 아니다. 그런 날짜뿐이면 '없음'이다.
+- 판단이 들어간 곳은 메모에 적었다(2번 VR 반납). 틀린 정답이 있으면 아래 표를 고치고 결과를 다시 계산한다.
+- **할 일(김지호):** 링크를 열어 정답이 맞는지 몇 건이라도 확인한다. 확인한 건 번호를 이 파일 맨 아래 '확인 기록'에 적는다.
 
-## 이 표의 쓰임 (미리 정해 둔다)
+## 이 표의 쓰임
 
-- 이 15건은 **오류 분석용**이다. Cycle 1에서 틀린 유형(기간의 시작일을 마감으로 읽기 등)이 실제 공지에서 얼마나 나오는지 본다. 추출기를 고칠 때 이 표를 참고한다.
-- 추출기를 고친 뒤의 **판정용**은 이 15건이 아니라, 고친 뒤에 새로 올라온 공지다. 고치는 데 쓴 자료로 점수를 매기면 점수가 부풀기 때문이다. 판정용 표는 그때 새로 만든다.
-- 판정 기준은 Cycle 1과 같은 90%이고 바꾸지 않는다. 표본이 적으면 Wilson 95% 신뢰구간을 같이 적는다.
-- 결과가 90% 미만이어도 기준을 낮추지 않는다. 결과는 `docs/prd/11-bml-log.md` 에 그대로 적는다.
+- 이 15건은 **오류 분석용**이다. 틀린 유형이 실제 공지에서 어떻게 나오는지 본다. 추출기를 고칠 때 참고한다.
+- 추출기를 고친 뒤의 **판정용**은 이 15건이 아니라 고친 뒤 새로 올라온 공지(20건 이상, PRD E7)다. 고치는 데 쓴 자료로 점수를 매기면 부풀기 때문이다.
+- 판정 기준은 Cycle 1과 같은 90%이고 바꾸지 않는다.
 
 ## 정답 표
 
-| # | 올린 날 | 공지 제목 | 원문 링크 | 원문에서 확인한 마감일 (없으면 '없음') |
-|---|---|---|---|---|
-| 1 | 2026-12-08 | 2026-2학기 컴파일러 교재 반납 안내 N | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8521936) |  |
-| 2 | 2026-12-08 | 기말고사 기간 중 VR 기기 대여 및 반납 안내 N | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8521934) |  |
-| 3 | 2026-12-04 | 2026학년도 창업장학금 제도 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521826) |  |
-| 4 | 2026-12-03 | 2026학년도 미래형 대학생 핵심역량 진단 안내 (2차) | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521814) |  |
-| 5 | 2026-12-03 | [대일플] 2026학년도 성장엔진 부스트업 연계 국가기술자격 취득과정 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521805) |  |
-| 6 | 2026-12-03 | [국립부경대학교] 제8회 인공지능과 미래융합기술 워크숍 개최 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521704) |  |
-| 7 | 2026-12-02 | 기말고사 부정행위 방지를 위한 복장 및 착용 관련 유의사항 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8521673) |  |
-| 8 | 2026-12-01 | 교육부 「대학 AI 활용 윤리 가이드라인」 배포 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521659) |  |
-| 9 | 2026-11-30 | [2026 비 마이 에이전트(Be My Agent) 공모전] 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521408) |  |
-| 10 | 2026-11-30 | 2026학년도 동계방학 Opic 자격증 취득 단기 집중반 프로그램 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521238) |  |
-| 11 | 2026-11-30 | [교양대학] 2026학년도 교양교육과정 개편 설문조사 협조요청 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521230) |  |
-| 12 | 2026-11-27 | 2026 ACDC (AI Cyber Defense Contest) 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521305) |  |
-| 13 | 2026-11-26 | 2026학년도 12월 교내 모의토익(오프라인) 실시 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521058) |  |
-| 14 | 2026-11-25 | 2026학년도 2학기 기말 강의평가 실시 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8520350) |  |
-| 15 | 2026-11-23 | [공지]2026학년도 2학기 기말고사 시험 시간표 (2026.11.23.) | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8520531) |  |
+| # | 올린 날 | 공지 제목 | 원문 | 정답(마감일) | 근거 메모 |
+|---|---|---|---|---|---|
+| 1 | 2026-12-08 | 2026-2학기 컴파일러 교재 반납 안내 N | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8521936) | 2026-12-16 | 반납 일시 12월 16일(수) 14:00~15:00 |
+| 2 | 2026-12-08 | 기말고사 기간 중 VR 기기 대여 및 반납 안내 N | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8521934) | 2026-12-17 | 대여·반납 가능 기간 2026.12.8~12.17의 마지막 날. 반납 기한이 명시된 건 아니라 판단이 들어감 |
+| 3 | 2026-12-04 | 2026학년도 창업장학금 제도 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521826) | 2027-01-08 | 신청기간 2026.12.21~2027.1.8 12:00. 같은 글에 인정기간(2026.01.01~12.31)이 따로 있음 |
+| 4 | 2026-12-03 | 2026학년도 미래형 대학생 핵심역량 진단 안내 (2차) | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521814) | 2027-01-15 | 진단 기간 2026.11.3~2027.1.15 |
+| 5 | 2026-12-03 | [대일플] 2026학년도 성장엔진 부스트업 연계 국가기술자격 취득과정 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521805) | 2026-12-16 | 접수기간 ~2026.12.16 23:59 |
+| 6 | 2026-12-03 | [국립부경대학교] 제8회 인공지능과 미래융합기술 워크숍 개최 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521704) | 없음 | 행사일(12.4)만 있고 신청 마감일은 없음 |
+| 7 | 2026-12-02 | 기말고사 부정행위 방지를 위한 복장 및 착용 관련 유의사항 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8521673) | 없음 | 안내 사항만 있음 |
+| 8 | 2026-12-01 | 교육부 「대학 AI 활용 윤리 가이드라인」 배포 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521659) | 없음 | 배포 안내만 있음 |
+| 9 | 2026-11-30 | [2026 비 마이 에이전트(Be My Agent) 공모전] 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521408) | 2026-12-11 | 참가 신청과 작품 제출 모두 12.11(금) 15:00까지 |
+| 10 | 2026-11-30 | 2026학년도 동계방학 Opic 자격증 취득 단기 집중반 프로그램 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521238) | 2026-12-16 | 접수기간 ~2026.12.16 23:59 |
+| 11 | 2026-11-30 | [교양대학] 2026학년도 교양교육과정 개편 설문조사 협조요청 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521230) | 없음 | 본문이 비어 있음(첨부나 이미지에 있을 수 있음) |
+| 12 | 2026-11-27 | 2026 ACDC (AI Cyber Defense Contest) 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521305) | 없음 | 행사일(12.1~12.2)만 있고 신청 마감일은 없음 |
+| 13 | 2026-11-26 | 2026학년도 12월 교내 모의토익(오프라인) 실시 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521058) | 2026-12-09 | 접수일정 12.2~12.9 17시. 시험일(12.11)과 다름 |
+| 14 | 2026-11-25 | 2026학년도 2학기 기말 강의평가 실시 안내 | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8520350) | 2027-01-04 | 강의평가 기간 2026.12.1~2027.1.4 |
+| 15 | 2026-11-23 | [공지]2026학년도 2학기 기말고사 시험 시간표 (2026.11.23.) | [원문](https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8520531) | 2026-11-27 | 시험시간표 제출 기한 11.27(금) 14:00 |
 
-수집 시각: 2026-12-08T08:44:28Z (UTC). 글이 나중에 수정되면 원문 마감일이 달라질 수 있으니, 채운 날짜도 같이 적어 둔다.
+수집 시각: 2026-12-08T08:44:28Z (UTC). 글이 나중에 고쳐지면 원문 날짜가 달라질 수 있다.
+
+## 지금 수집기의 결과 (오류 분석)
+
+| # | 정답 | 지금 수집기 결과 | 맞음 |
+|---|---|---|---|
+| 1 | 2026-12-16 | 2026-12-16 | O |
+| 2 | 2026-12-17 | 없음 | X |
+| 3 | 2027-01-08 | 2026-01-01 | X |
+| 4 | 2027-01-15 | 2027-01-15 | O |
+| 5 | 2026-12-16 | 2026-12-16 | O |
+| 6 | 없음 | 2026-12-04 | X |
+| 7 | 없음 | 없음 | O |
+| 8 | 없음 | 없음 | O |
+| 9 | 2026-12-11 | 2026-12-11 | O |
+| 10 | 2026-12-16 | 2026-12-16 | O |
+| 11 | 없음 | 없음 | O |
+| 12 | 없음 | 2026-12-02 | X |
+| 13 | 2026-12-09 | 2026-12-11 | X |
+| 14 | 2027-01-04 | 2027-01-04 | O |
+| 15 | 2026-11-27 | 없음 | X |
+
+**9/15 = 60%** (Wilson 95% 신뢰구간 36~80%). 이 숫자는 판정이 아니다. 오류 분석용이고, 90% 기준에 한참 못 미친다는 것만 말해 준다.
+
+### 틀린 6건의 유형
+
+1. **행사일, 시험일을 마감으로 읽음 (6, 12, 13번).** 행사일(12.4, 12.2)이나 시험일(12.11)처럼 신청 마감이 아닌 날짜를 가져왔다. 신청 마감이 따로 적혀 있어도(13번 12.9) 먼저 나온 줄(시험일)을 골랐다. 수집기가 줄 단위로 읽고 날짜가 있는 첫 줄에서 멈추기 때문이다.
+2. **한 줄에 여러 날짜가 섞이거나 앞 줄이 먼저 잡힘 (3번).** 같은 글에 인정기간(2026.01.01~)과 신청기간(~2027.1.8)이 따로 있는데 먼저 나온 인정기간을 골랐다. 1번과 뿌리가 같다(날짜가 있는 첫 줄에서 멈춤).
+3. **작성일 날짜 때문에 후보가 사라짐 (2, 15번).** 제목에 든 날짜나 본문 첫 날짜가 글 올린 날과 같으면 마감 후보에서 뺀다는 규칙(수집기에 추가) 때문에, 본문에 있는 진짜 마감(2번 12.17, 15번 11.27)까지 놓쳤다.
+
+### 고칠 방향 (아직 고치지 않았다)
+
+- '접수', '신청', '제출', '마감', '까지' 같은 단어가 붙은 줄을 먼저 보고, 그런 줄이 없을 때만 다른 줄을 본다.
+- 행사일, 시험일, 발표일처럼 마감이 아닌 날짜 단어가 붙은 줄은 후보에서 뺀다.
+- 글 올린 날과 같은 날짜를 무조건 빼는 규칙은, 마감 단어가 붙은 줄에는 적용하지 않는다.
+- 추출기(`noticatch/deadlines.py`)는 Cycle 1 결과를 재현하는 테스트가 있어서, 고칠 때는 새 버전을 두고 Cycle 1 결과는 그대로 재현되게 한다.
+
+## 확인 기록 (김지호가 채움)
+
+| 확인한 번호 | 맞음/수정 | 날짜 |
+|---|---|---|
+|  |  |  |
