@@ -1,0 +1,45 @@
+# 학과 공지 게시판을 하루 두 번 읽어 data/board.json 을 갱신한다.
+# 허락 범위와 수집 원칙: docs/board-access.md
+# 멈추려면 data/CRAWL_DISABLED 파일을 만든다(스크립트가 아무것도 요청하지 않고 끝낸다).
+name: Crawl board
+
+on:
+  schedule:
+    - cron: "17 0,9 * * *"       # 매일 09:17, 18:17 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl-board
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: ./.github/actions/setup-python-env
+        with:
+          requirements: ""   # 표준 라이브러리만 쓴다
+
+      - name: Crawl
+        run: python scripts/crawl_board.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/board.json
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore(board): 공지 목록 자동 갱신 [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
