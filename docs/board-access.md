@@ -25,3 +25,10 @@
 
 `noticatch/board.py` 는 받아 온 HTML 문자열만 해석한다(네트워크 접근 없음).
 목록은 `table.bdListTbl`, 본문은 `div.bdViewCont` 구조를 가정하며, 학교가 화면을 바꾸면 테스트(`tests/test_board.py`)가 먼저 깨진다.
+
+## 수집기
+
+- `scripts/crawl_board.py`: 새 글만 본문까지 읽고 `data/board.json` 에 제목, 날짜, 링크, 마감일 후보, 후보가 나온 한 줄만 저장한다. 한 번에 새 글 10건까지, 요청 사이 3초 간격, 실패 시 2회까지만 재시도한다.
+- `.github/workflows/crawl-board.yml`: 매일 09:17, 18:17 (KST)에 실행한다.
+- 멈추는 법: `data/CRAWL_DISABLED` 파일을 만들면 아무것도 요청하지 않고 끝난다. 워크플로 자체를 끄려면 Actions 탭에서 비활성화한다.
+- 목록을 가져오지 못하면 종료 코드 2로 실패해서 접속 문제를 바로 알 수 있다.
