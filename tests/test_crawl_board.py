@@ -114,3 +114,21 @@ def test_main_writes_only_when_changed(tmp_path, monkeypatch):
     first = out.read_text(encoding="utf-8")
     assert crawl_board.main() == 0
     assert out.read_text(encoding="utf-8") == first  # 변경 없으면 갱신 시각도 그대로
+
+
+def test_old_posts_are_skipped_and_pruned():
+    calls: list[str] = []
+    far_future = date(2027, 6, 1)  # fixture 글(2026-11~12)이 모두 90일보다 오래됨
+    assert crawl_board.crawl(make_fetch(calls), far_future, [], no_sleep) == []
+    assert calls == [crawl_board.LIST_URL]  # 본문은 요청하지 않는다
+    stale = {"url": "u", "title": "t", "posted": "2020-01-01", "pinned": True, "candidate": None, "evidence": ""}
+    assert crawl_board.crawl(make_fetch([]), TODAY, [stale], no_sleep)[-1]["url"] != "u"
+
+
+def test_candidate_equal_to_posted_date_is_dropped(monkeypatch):
+    listing = crawl_board.parse_list(LIST_HTML)
+    same_day = listing[1].posted
+    monkeypatch.setattr(crawl_board, "extract_deadline", lambda line, ref: same_day)
+    items = crawl_board.crawl(make_fetch([]), TODAY, [], no_sleep)
+    dropped = next(i for i in items if i["posted"] == same_day.isoformat())
+    assert dropped["candidate"] is None and dropped["evidence"] == ""
