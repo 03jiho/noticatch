@@ -1,0 +1,59 @@
+"""체험 페이지(dashboard/demo.html)의 데이터·링크·키워드 규칙 일관성 테스트."""
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+DASH = ROOT / "dashboard"
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_demo_data  # noqa: E402
+import build_pages_site  # noqa: E402
+
+
+def test_demo_data_is_up_to_date_and_has_no_answers():
+    expected = build_demo_data.render(build_demo_data.build())
+    assert (DASH / "demo-data.json").read_text(encoding="utf-8") == expected
+    raw = (DASH / "demo-data.json").read_text(encoding="utf-8")
+    assert '"expected"' not in raw  # 정답을 화면 데이터에 싣지 않는다
+
+
+def test_demo_data_comes_from_the_real_extractor():
+    data = json.loads((DASH / "demo-data.json").read_text(encoding="utf-8"))["notices"]
+    corpus = json.loads((ROOT / "experiments" / "cycle-1" / "corpus.json").read_text(encoding="utf-8"))["cases"]
+    assert [n["id"] for n in data] == [c["id"] for c in corpus]
+    by_id = {n["id"]: n for n in data}
+    assert by_id["c01"]["candidate"] == "2026-03-11"
+
+
+def test_page_states_it_is_a_sample_and_a_candidate():
+    html = (DASH / "demo.html").read_text(encoding="utf-8")
+    for needed in ("체험판입니다", "개발 중인 학생 프로젝트", "샘플", "후보", "원문"):
+        assert needed in html
+    assert "개인정보를 수집하지 않습니다" in html
+
+
+def test_page_uses_only_relative_links_so_pr_previews_work():
+    # PR 프리뷰는 하위 경로에서 서비스되므로 '/' 로 시작하는 링크는 깨진다
+    assert build_pages_site.check_relative_links((DASH / "demo.html").read_text(encoding="utf-8")) == []
+    for js in ("demo.js", "demo-lib.js"):
+        text = (DASH / js).read_text(encoding="utf-8")
+        assert not re.search(r"""fetch\(["']/""", text)
+
+
+def test_keywords_module_is_a_verbatim_copy_of_the_package():
+    # 페이지가 쓰는 규칙이 서버/패키지의 규칙과 어긋나지 않게 한다
+    assert (DASH / "noticatch-keywords.js").read_text(encoding="utf-8") == (
+        ROOT / "packages" / "noticatch-keywords" / "src" / "index.js"
+    ).read_text(encoding="utf-8")
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node 가 필요하다")
+def test_node_unit_tests_for_ics_library():
+    out = subprocess.run(["node", "--test", str(DASH / "test" / "demo-lib.test.mjs")], capture_output=True, text=True, encoding="utf-8")
+    assert out.returncode == 0, out.stdout + out.stderr
