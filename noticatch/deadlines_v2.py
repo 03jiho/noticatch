@@ -57,10 +57,18 @@ def _mentions(text: str, today: date) -> list[_Mention]:
     return sorted(unique.values(), key=lambda x: x.start)
 
 
+def _has_label(piece: str) -> bool:
+    return bool(_COMPOUND.search(piece) or _NEG.search(piece))
+
+
 def _label_kind(before: str) -> str:
     """날짜 앞 글자에서 가장 가까운 라벨이 마감 쪽(strong), 마감이 아닌 쪽(neg), 없음(none) 중 무엇인가."""
-    before = before.rsplit("\n", 1)[-1]
-    marked = _COMPOUND.sub(_STRONG, before)
+    # 라벨이 앞 줄에 따로 있는 글(`<반납 일시>` 줄바꿈 `12월 16일`)이 있어서, 이 줄에 라벨이 없으면 앞 줄도 본다.
+    pieces = before.split("\n")
+    here = pieces[-1]
+    if not _has_label(here) and len(pieces) > 1:
+        here = pieces[-2] + " " + here
+    marked = _COMPOUND.sub(_STRONG, here)
     last_strong = marked.rfind(_STRONG)
     last_neg = -1
     for m in _NEG.finditer(marked):

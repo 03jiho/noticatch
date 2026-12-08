@@ -26,7 +26,7 @@ from noticatch.board import BOARD_URL, parse_list, parse_view_body  # noqa: E402
 from noticatch.deadlines_v2 import extract_deadline_v2  # noqa: E402
 
 LIST_URL = f"{BOARD_URL}?mCode=MN044"
-EXTRACTOR = "v2"  # 추출 규칙을 바꾸면 올려서, 저장된 글을 새 규칙으로 다시 읽게 한다
+EXTRACTOR = "v2.1"  # 추출 규칙을 바꾸면 올려서, 저장된 글을 새 규칙으로 다시 읽게 한다
 OUT = ROOT / "dashboard" / "board-data.json"
 DISABLE_FLAG = ROOT / "data" / "CRAWL_DISABLED"
 USER_AGENT = "NotiCatchBot/0.1 (+https://github.com/03jiho/noticatch; student project)"
