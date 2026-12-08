@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-08T10:02:46+00:00",
+  "generated_at": "2026-12-08T10:07:29+00:00",
   "repo": "03jiho/noticatch",
   "window_days": 30,
   "deploy_workflow": "deploy-pages.yml",
   "metrics": {
     "deployment_frequency": {
-      "successful_deploys": 37,
-      "per_week": 8.63
+      "successful_deploys": 39,
+      "per_week": 9.1
     },
     "lead_time_for_changes": {
-      "median_h": 0.02,
-      "samples": 69
+      "median_h": 0.01,
+      "samples": 70
     },
     "change_failure_rate": {
-      "rate": 0.075,
+      "rate": 0.071,
       "failed": 3,
-      "total": 40
+      "total": 42
     },
     "mttr": {
       "median_h": 0.35,
@@ -95,7 +95,7 @@
     {
       "week": "2026-W50",
       "start": "2026-12-07",
-      "deploys": 12,
+      "deploys": 14,
       "failed": 0,
       "lead_time_median_h": 0.01,
       "change_failure_rate": 0.0,
@@ -103,28 +103,6 @@
     }
   ],
   "deployments": [
-    {
-      "run_id": 42662933042,
-      "sha": "1faa5d4",
-      "conclusion": "success",
-      "created_at": "2026-11-09T17:16:03Z",
-      "finished_at": "2026-11-09T17:16:23Z",
-      "lead_times_h": [
-        0.01
-      ],
-      "url": "https://github.com/03jiho/noticatch/actions/runs/42662933042"
-    },
-    {
-      "run_id": 42663377133,
-      "sha": "8509e28",
-      "conclusion": "success",
-      "created_at": "2026-11-09T17:18:50Z",
-      "finished_at": "2026-11-09T17:19:22Z",
-      "lead_times_h": [
-        0.01
-      ],
-      "url": "https://github.com/03jiho/noticatch/actions/runs/42663377133"
-    },
     {
       "run_id": 42664078958,
       "sha": "dc3f9a8",
@@ -458,6 +436,26 @@
         0.01
       ],
       "url": "https://github.com/03jiho/noticatch/actions/runs/48035508103"
+    },
+    {
+      "run_id": 48035757940,
+      "sha": "0abf9a1",
+      "conclusion": "success",
+      "created_at": "2026-12-08T10:03:41Z",
+      "finished_at": "2026-12-08T10:04:07Z",
+      "lead_times_h": [],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/48035757940"
+    },
+    {
+      "run_id": 48036331794,
+      "sha": "5460505",
+      "conclusion": "success",
+      "created_at": "2026-12-08T10:06:58Z",
+      "finished_at": "2026-12-08T10:07:16Z",
+      "lead_times_h": [
+        0.01
+      ],
+      "url": "https://github.com/03jiho/noticatch/actions/runs/48036331794"
     }
   ],
   "recoveries": [
