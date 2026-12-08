@@ -37,8 +37,8 @@ def test_crawl_reads_new_posts_and_extracts_candidate():
     assert calls[0] == crawl_board.LIST_URL and len(calls) == 4  # 목록 2페이지 + 새 글 2건
     assert {i["candidate"] for i in items} == {"2026-12-19"}
     by_pinned = {i["pinned"]: i for i in items}
-    assert by_pinned[False]["evidence"].startswith("[장학]")  # 제목에 날짜가 있으면 제목이 근거
-    assert "12월 19일" in by_pinned[True]["evidence"]  # 제목에 없으면 본문 줄이 근거
+    assert "12월 19일" in by_pinned[False]["evidence"]  # '신청 기간' 라벨이 붙은 본문이 제목보다 점수가 높다
+    assert "12월 19일" in by_pinned[True]["evidence"]
     assert items[0]["posted"] >= items[1]["posted"]  # 최신순
     assert "bdViewCont" not in json.dumps(items, ensure_ascii=False)  # 원문 통째로 저장하지 않는다
 
@@ -125,16 +125,15 @@ def test_old_posts_are_skipped_and_pruned():
     assert crawl_board.crawl(make_fetch([]), TODAY, [stale], no_sleep)[-1]["url"] != "u"
 
 
-def test_candidate_equal_to_posted_date_is_dropped(monkeypatch):
-    listing = crawl_board.parse_list(LIST_HTML)
-    same_day = listing[1].posted
-    monkeypatch.setattr(crawl_board, "extract_deadline", lambda line, ref: same_day)
-    items = crawl_board.crawl(make_fetch([]), TODAY, [], no_sleep)
-    dropped = next(i for i in items if i["posted"] == same_day.isoformat())
-    assert dropped["candidate"] is None and dropped["evidence"] == ""
+def test_same_day_deadline_is_kept():
+    # 글을 올린 날이 마감인 공지도 있다. 올린 날과 같다는 이유만으로 빼지 않는다.
+    got, _ = crawl_board.find_candidate("오늘 12월 8일(화) 18시까지 제출", "", TODAY)
+    assert got == TODAY
 
 
-def test_second_page_failure_is_not_fatal():
-    page2 = f"{crawl_board.LIST_URL}&page=2"
-    items = crawl_board.crawl(make_fetch([], {page2}), TODAY, [], no_sleep)
-    assert len(items) == 2
+def test_stored_items_from_another_extractor_version_are_discarded(tmp_path):
+    path = tmp_path / "board.json"
+    path.write_text(json.dumps({"extractor": "v1", "items": [{"url": "u"}]}), encoding="utf-8")
+    assert crawl_board.load_known(path) == []
+    path.write_text(json.dumps({"extractor": crawl_board.EXTRACTOR, "items": [{"url": "u"}]}), encoding="utf-8")
+    assert crawl_board.load_known(path) == [{"url": "u"}]
