@@ -1,16 +1,16 @@
 # DORA 주간 보고서 2026-W50
 
 - 저장소: `03jiho/noticatch`
-- 생성 시각: 2026-12-08 17:35 (KST), GitHub Actions 자동 생성
+- 생성 시각: 2026-12-08 17:39 (KST), GitHub Actions 자동 생성
 - 집계 기간: 최근 30일 / 배포 기준 워크플로우: `deploy-pages.yml`
 
 ## 요약
 
 | 지표 | 최근 30일 | 등급(참고) |
 |---|---|---|
-| Deployment Frequency | 28회 (주 6.53회) | High |
-| Lead Time for Changes | 3분 (중앙값, n=60) | Elite |
-| Change Failure Rate | 10% (3/31) | Elite |
+| Deployment Frequency | 29회 (주 6.77회) | High |
+| Lead Time for Changes | 3분 (중앙값, n=61) | Elite |
+| Change Failure Rate | 9% (3/32) | Elite |
 | MTTR | 21분 (중앙값, n=2) | Elite |
 
 ## 주간 추이
@@ -24,12 +24,13 @@
 | 2026-W47 (2026-11-16~) | 0 | 0 | 데이터 없음 | 데이터 없음 | 데이터 없음 |
 | 2026-W48 (2026-11-23~) | 12 | 3 | 31분 | 20% | 21분 |
 | 2026-W49 (2026-11-30~) | 0 | 0 | 데이터 없음 | 데이터 없음 | 데이터 없음 |
-| 2026-W50 (2026-12-07~) | 3 | 0 | 1분 | 0% | 데이터 없음 |
+| 2026-W50 (2026-12-07~) | 4 | 0 | 1분 | 0% | 데이터 없음 |
 
 ## 최근 배포
 
 | 시각(UTC) | 커밋 | 결과 | 실행 |
 |---|---|---|---|
+| 2026-12-08 08:39 | `cb42244` | success | [run](https://github.com/03jiho/noticatch/actions/runs/48021642654) |
 | 2026-12-08 08:34 | `727267f` | success | [run](https://github.com/03jiho/noticatch/actions/runs/48020892827) |
 | 2026-12-08 06:27 | `1626c3a` | success | [run](https://github.com/03jiho/noticatch/actions/runs/48002439664) |
 | 2026-12-08 06:17 | `8b2fd18` | success | [run](https://github.com/03jiho/noticatch/actions/runs/48001039641) |
@@ -39,6 +40,5 @@
 | 2026-11-25 16:44 | `91132a7` | success | [run](https://github.com/03jiho/noticatch/actions/runs/45657264582) |
 | 2026-11-25 16:21 | `8b17eba` | success | [run](https://github.com/03jiho/noticatch/actions/runs/45652834366) |
 | 2026-11-25 16:05 | `20be7de` | failure | [run](https://github.com/03jiho/noticatch/actions/runs/45651012781) |
-| 2026-11-25 15:53 | `406864d` | failure | [run](https://github.com/03jiho/noticatch/actions/runs/45649425980) |
 
 > 원본 데이터: [`metrics/dora-latest.json`](../metrics/dora-latest.json)
