@@ -163,13 +163,13 @@ GitHub Actions로 DORA 4대 지표를 자동으로 모으고, 대시보드와 �
 ### 현재 지표 (자동 갱신)
 
 <!-- DORA:START -->
-_마지막 자동 갱신: 2026-12-08 19:07 KST · [주간 보고서](reports/weekly/2026-W50.md) · [JSON](metrics/dora-latest.json)_
+_마지막 자동 갱신: 2026-12-08 19:36 KST · [주간 보고서](reports/weekly/2026-W50.md) · [JSON](metrics/dora-latest.json)_
 
 | 지표 | 최근 30일 | 등급(참고) |
 |---|---|---|
-| Deployment Frequency | 39회 (주 9.1회) | Elite |
-| Lead Time for Changes | 1분 (중앙값, n=70) | Elite |
-| Change Failure Rate | 7% (3/42) | Elite |
+| Deployment Frequency | 41회 (주 9.57회) | Elite |
+| Lead Time for Changes | 1분 (중앙값, n=71) | Elite |
+| Change Failure Rate | 7% (3/44) | Elite |
 | MTTR | 21분 (중앙값, n=2) | Elite |
 <!-- DORA:END -->
 
