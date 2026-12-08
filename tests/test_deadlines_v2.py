@@ -79,3 +79,14 @@ def test_not_worse_than_v1_on_cycle1_snippets():
 @pytest.mark.parametrize("title,body", [("a", "b" * 5000), ("", "~" * 50)])
 def test_odd_inputs_do_not_crash(title, body):
     extract_deadline_v2(title, body, TODAY)
+
+
+def test_label_on_previous_line_is_used():
+    # 실제 게시판 본문은 라벨과 날짜가 줄바꿈으로 나뉘어 있다.
+    body = "반드시 아래 시간에 반납하시기 바랍니다.\n\n<반납 일시>\n12월 16일(수)\n14:00~15:00\n\n*시험날 미리 챙겨 오세요."
+    assert extract_deadline_v2("교재 반납 안내", body, TODAY)[0] == date(2026, 12, 16)
+
+
+def test_previous_line_label_does_not_override_own_line_label():
+    body = "신청기간 안내\n시험일 : 2026. 12. 11.(금)"
+    assert extract_deadline_v2("안내", body, TODAY) == (None, "")
