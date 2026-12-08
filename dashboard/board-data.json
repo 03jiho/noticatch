@@ -1,30 +1,31 @@
 {
-  "updated": "2026-12-08T08:44:28Z",
+  "updated": "2026-12-08T10:02:27Z",
   "source": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044",
+  "extractor": "v2",
   "items": [
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8521936",
       "title": "2026-2학기 컴파일러 교재 반납 안내 N",
       "posted": "2026-12-08",
       "pinned": true,
-      "candidate": "2026-12-16",
-      "evidence": "12월 16일(수)"
+      "candidate": null,
+      "evidence": ""
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8521934",
       "title": "기말고사 기간 중 VR 기기 대여 및 반납 안내 N",
       "posted": "2026-12-08",
       "pinned": true,
-      "candidate": null,
-      "evidence": ""
+      "candidate": "2026-12-17",
+      "evidence": "및 반납 가능 일시> 2026. 12. 8.(화) ~ 2026.12.17.(목) 오전: 10:00 ~"
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521826",
       "title": "2026학년도 창업장학금 제도 안내",
       "posted": "2026-12-04",
       "pinned": false,
-      "candidate": "2026-01-01",
-      "evidence": "창업마일리지 인정기간 : 2026.01.01.(수)~ 206.12.31.(목)"
+      "candidate": "2027-01-08",
+      "evidence": "신청기간 : 2026.12.21.(월) ~ 2027.01.08.(수) 12:00 신청방법"
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521814",
@@ -32,7 +33,7 @@
       "posted": "2026-12-03",
       "pinned": false,
       "candidate": "2027-01-15",
-      "evidence": "진단 기간 : 2026. 11. 3. (화) ~ 2027. 1. 15. (금)"
+      "evidence": "진단 기간 : 2026. 11. 3. (화) ~ 2027. 1. 15. (금) 진단 방법 :"
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521805",
@@ -40,15 +41,15 @@
       "posted": "2026-12-03",
       "pinned": false,
       "candidate": "2026-12-16",
-      "evidence": "접수기간 : ~2026.12.16.(수) 23:59까지"
+      "evidence": "내 QR코드 신청 접수기간 : ~2026.12.16.(수) 23:59까지 선발자"
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521704",
       "title": "[국립부경대학교] 제8회 인공지능과 미래융합기술 워크숍 개최 안내",
       "posted": "2026-12-03",
       "pinned": false,
-      "candidate": "2026-12-04",
-      "evidence": "나. 일 시: 2026. 12. 4.(금) 10:00 ~ 16:30"
+      "candidate": null,
+      "evidence": ""
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8521673",
@@ -72,7 +73,7 @@
       "posted": "2026-11-30",
       "pinned": false,
       "candidate": "2026-12-11",
-      "evidence": "1) 참가 신청: 11월 27일(금) 14:00 ~ 12월 11일(금) 15:00"
+      "evidence": "주요 일정 1) 참가 신청: 11월 27일(금) 14:00 ~ 12월 11일(금) 15:00 2) 빌더"
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521238",
@@ -80,7 +81,7 @@
       "posted": "2026-11-30",
       "pinned": false,
       "candidate": "2026-12-16",
-      "evidence": "접수기간 : ~2026.12.16.(수) 23:59까지"
+      "evidence": "내 QR코드 신청 접수기간 : ~2026.12.16.(수) 23:59까지 선발자"
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521230",
@@ -95,16 +96,16 @@
       "title": "2026 ACDC (AI Cyber Defense Contest) 안내",
       "posted": "2026-11-27",
       "pinned": false,
-      "candidate": "2026-12-02",
-      "evidence": "일자: 2026. 12. 1.(화) ~ 2026. 12. 2.(수)"
+      "candidate": null,
+      "evidence": ""
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521058",
       "title": "2026학년도 12월 교내 모의토익(오프라인) 실시 안내",
       "posted": "2026-11-26",
       "pinned": false,
-      "candidate": "2026-12-11",
-      "evidence": "2026. 12. 11.(금)"
+      "candidate": "2026-12-09",
+      "evidence": "불가 접수일정 : 2026. 12. 02.(수) ~ 12. 09.(수) 17시까지 접수방법 : 문자"
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8520350",
@@ -112,15 +113,15 @@
       "posted": "2026-11-25",
       "pinned": true,
       "candidate": "2027-01-04",
-      "evidence": "전체 강의평가 기간: 2026. 12. 1.(화) 09:00 ~ 2027. 1. 4.(월)"
+      "evidence": "전체 강의평가 기간: 2026. 12. 1.(화) 09:00 ~ 2027. 1. 4.(월) 대상 교과목:"
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8520531",
       "title": "[공지]2026학년도 2학기 기말고사 시험 시간표 (2026.11.23.)",
       "posted": "2026-11-23",
       "pinned": true,
-      "candidate": null,
-      "evidence": ""
+      "candidate": "2026-11-27",
+      "evidence": "예시대로 7개 문항 작성하여 (2026.11.27.(금) 14:00까지 꼭"
     }
   ]
 }
