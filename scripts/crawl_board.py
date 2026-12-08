@@ -29,7 +29,8 @@ LIST_URL = f"{BOARD_URL}?mCode=MN044"
 OUT = ROOT / "data" / "board.json"
 DISABLE_FLAG = ROOT / "data" / "CRAWL_DISABLED"
 USER_AGENT = "NotiCatchBot/0.1 (+https://github.com/03jiho/noticatch; student project)"
-MAX_NEW = 10  # 한 번에 새로 가져올 글 수 상한
+MAX_NEW = 20  # 한 번에 새로 가져올 글 수 상한
+PAGES = 2  # 1페이지는 고정글만 있고 일반 공지는 2페이지부터 시작한다
 KEEP = 200  # 저장해 둘 글 수 상한
 MAX_AGE_DAYS = 90  # 이보다 오래된 글은 가져오지도 저장하지도 않는다(고정된 옛 공지 제외)
 DELAY_SECONDS = 3.0
@@ -79,7 +80,14 @@ def is_recent(posted: date | None, today: date) -> bool:
 
 def crawl(fetch: Fetch, today: date, known: list[dict], sleep: Callable[[float], None] = time.sleep) -> list[dict]:
     """새 글만 본문까지 읽어 known 에 합친 목록을 돌려준다. 목록을 못 받으면 FetchError."""
-    listing = parse_list(fetch_with_retry(fetch, LIST_URL, sleep))
+    listing = parse_list(fetch_with_retry(fetch, LIST_URL, sleep))  # 1페이지는 실패하면 중단
+    for page in range(2, PAGES + 1):
+        sleep(DELAY_SECONDS)
+        try:
+            listing += parse_list(fetch_with_retry(fetch, f"{LIST_URL}&page={page}", sleep))
+        except FetchError as exc:
+            print(f"{page}페이지를 건너뜀: {exc}", file=sys.stderr)
+    listing = list({item.url: item for item in listing}.values())  # 페이지 사이 중복 제거
     seen = {item["url"] for item in known}
     recent = [item for item in listing if is_recent(item.posted, today)]
     recent.sort(key=lambda item: item.posted or today, reverse=True)  # 고정글이 앞에 와도 최신 글부터
