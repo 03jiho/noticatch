@@ -1,4 +1,4 @@
-"""학과 공지 게시판을 읽어 data/board.json 을 갱신한다.
+"""학과 공지 게시판을 읽어 dashboard/board-data.json 을 갱신한다.
 
 허락 범위와 수집 원칙은 docs/board-access.md 에 있다. 요약:
 - 공개 목록과 본문만 읽고, 새 글만 가져온다(이미 있는 글은 다시 요청하지 않는다).
@@ -26,7 +26,7 @@ from noticatch.board import BOARD_URL, parse_list, parse_view_body  # noqa: E402
 from noticatch.deadlines import extract_deadline  # noqa: E402
 
 LIST_URL = f"{BOARD_URL}?mCode=MN044"
-OUT = ROOT / "data" / "board.json"
+OUT = ROOT / "dashboard" / "board-data.json"
 DISABLE_FLAG = ROOT / "data" / "CRAWL_DISABLED"
 USER_AGENT = "NotiCatchBot/0.1 (+https://github.com/03jiho/noticatch; student project)"
 MAX_NEW = 20  # 한 번에 새로 가져올 글 수 상한

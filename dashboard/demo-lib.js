@@ -8,7 +8,7 @@ const encoder = new TextEncoder();
 export function escapeText(text) {
   return String(text)
     .replace(/\\/g, "\\\\")
-    .replace(/;/g, "\;")
+    .replace(/;/g, "\\;")
     .replace(/,/g, "\\,")
     .replace(/\r?\n/g, "\\n");
 }
@@ -66,7 +66,7 @@ export function buildIcs(notices, now = new Date(), name = "NotiCatch 체험 (�
       `DTSTART;VALUE=DATE:${compact(n.candidate)}`,
       `DTEND;VALUE=DATE:${compact(nextDay(n.candidate))}`,
       `SUMMARY:${escapeText(summary)}`,
-      `DESCRIPTION:${escapeText(`추출한 후보 마감일입니다. 틀릴 수 있으니 원문을 확인하세요.\n원문 줄: ${n.text}`)}`,
+      `DESCRIPTION:${escapeText(`추출한 후보 마감일입니다. 틀릴 수 있으니 원문을 확인하세요.\n원문 줄: ${n.evidence || n.text}`)}`,
       `URL:${n.source}`,
       "END:VEVENT",
     );
