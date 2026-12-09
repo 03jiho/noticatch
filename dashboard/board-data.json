@@ -1,8 +1,24 @@
 {
-  "updated": "2026-12-08T10:07:10Z",
+  "updated": "2026-12-09T11:40:29Z",
   "source": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044",
   "extractor": "v2.1",
   "items": [
+    {
+      "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8522081",
+      "title": "[AI혁신센터] AI·SW 그리는 나의 미래: 네컷 만화 공모전 N",
+      "posted": "2026-12-09",
+      "pinned": false,
+      "candidate": "2026-12-18",
+      "evidence": "표현 세부일정 가. 접수기간: 2026.11.30.(월) ~ 12.18.(금) 15시까지 나. 우수작"
+    },
+    {
+      "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8522111",
+      "title": "2026학년도 2학기 연구학점제 최종 평가 관련 제출서류 안내 N",
+      "posted": "2026-12-09",
+      "pinned": true,
+      "candidate": "2026-12-17",
+      "evidence": "이수자평가서 - 제출 기한: 2026.12.14.(월) ~ 12.17.(목) 15:00까지 원본"
+    },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8521936",
       "title": "2026-2학기 컴파일러 교재 반납 안내 N",
