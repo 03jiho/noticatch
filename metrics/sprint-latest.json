@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T01:05:17+00:00",
+  "generated_at": "2026-12-10T05:22:52+00:00",
   "repo": "03jiho/noticatch",
   "sprints": [
     {
@@ -302,7 +302,7 @@
       "title": "Sprint 6 · 실험 운영 (13주차)",
       "start": "2026-11-26",
       "end": "2026-12-09",
-      "status": "active",
+      "status": "closed",
       "committed_points": 16,
       "completed_points": 2,
       "issues_total": 5,
@@ -428,8 +428,8 @@
     }
   ],
   "summary": {
-    "current_sprint": "Sprint 6 · 실험 운영 (13주차)",
-    "average_velocity": 1.5,
+    "current_sprint": null,
+    "average_velocity": 1.7,
     "velocity_basis": "완료된 스프린트 평균",
     "cycle_time_median_h": 0.1,
     "cycle_time_samples": 3
