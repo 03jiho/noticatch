@@ -1,8 +1,16 @@
 {
-  "updated": "2026-12-09T11:40:29Z",
+  "updated": "2026-12-11T15:22:02Z",
   "source": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044",
   "extractor": "v2.1",
   "items": [
+    {
+      "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8522328",
+      "title": "2026학년도 2학기 기말고사 응시 유의사항 안내 N",
+      "posted": "2026-12-11",
+      "pinned": false,
+      "candidate": null,
+      "evidence": ""
+    },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8522081",
       "title": "[AI혁신센터] AI·SW 그리는 나의 미래: 네컷 만화 공모전 N",
