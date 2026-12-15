@@ -1,8 +1,16 @@
 {
-  "updated": "2026-12-14T14:28:24Z",
+  "updated": "2026-12-15T19:39:04Z",
   "source": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044",
   "extractor": "v2.1",
   "items": [
+    {
+      "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8522506",
+      "title": "[글로컬대학] 조선·해운·물류·모빌리티 AI 전문가 특강 (강사: 궤도) 안내 N",
+      "posted": "2026-12-15",
+      "pinned": false,
+      "candidate": "2026-12-19",
+      "evidence": "신청기한 : 2026. 12. 19. (토) 까지"
+    },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8522370",
       "title": "[부산 블록체인 해커톤 2026] 데모데이 및 시상식 행사 안내 N",
