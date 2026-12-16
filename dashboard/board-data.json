@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T19:39:04Z",
+  "updated": "2026-12-16T11:47:28Z",
   "source": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044",
   "extractor": "v2.1",
   "items": [
@@ -50,6 +50,14 @@
       "pinned": true,
       "candidate": "2026-12-17",
       "evidence": "이수자평가서 - 제출 기한: 2026.12.14.(월) ~ 12.17.(목) 15:00까지 원본"
+    },
+    {
+      "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8521936",
+      "title": "2026-2학기 컴파일러 교재 반납 안내",
+      "posted": "2026-12-08",
+      "pinned": false,
+      "candidate": "2026-12-16",
+      "evidence": "바랍니다. <반납 일시> 12월"
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8521936",
