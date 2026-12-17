@@ -1,8 +1,24 @@
 {
-  "updated": "2026-12-16T11:47:28Z",
+  "updated": "2026-12-17T06:05:09Z",
   "source": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044",
   "extractor": "v2.1",
   "items": [
+    {
+      "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8522522",
+      "title": "[현대자동차그룹] 자율주행챌린지 2027 참가자 모집 N",
+      "posted": "2026-12-17",
+      "pinned": false,
+      "candidate": "2027-01-29",
+      "evidence": "2027 접수 기간 2026. 12. 15 ~ 2027. 1. 29 참가 대상 국내 대학(원)생"
+    },
+    {
+      "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8522524",
+      "title": "2026학년도 1월 YBM 라이브 토익 특강 개설 안내 N",
+      "posted": "2026-12-17",
+      "pinned": false,
+      "candidate": "2026-12-29",
+      "evidence": "및 신청방법 접수기간 : ~ 2026. 12. 29.(화)"
+    },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8522506",
       "title": "[글로컬대학] 조선·해운·물류·모빌리티 AI 전문가 특강 (강사: 궤도) 안내 N",
@@ -34,6 +50,14 @@
       "pinned": false,
       "candidate": null,
       "evidence": ""
+    },
+    {
+      "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8522111",
+      "title": "2026학년도 2학기 연구학점제 최종 평가 관련 제출서류 안내",
+      "posted": "2026-12-09",
+      "pinned": false,
+      "candidate": "2026-12-17",
+      "evidence": "이수자평가서 - 제출 기한: 2026.12.14.(월) ~ 12.17.(목) 15:00까지 원본"
     },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&page=2&mode=view&mgr_seq=496&board_seq=8522081",
