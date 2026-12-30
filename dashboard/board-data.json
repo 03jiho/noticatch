@@ -1,8 +1,16 @@
 {
-  "updated": "2026-12-24T16:37:26Z",
+  "updated": "2026-12-30T06:47:09Z",
   "source": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044",
   "extractor": "v2.1",
   "items": [
+    {
+      "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8522844",
+      "title": "[교직이수] 2026학년도 전기(2027년 2월) 졸업예정자 및 기 졸업자 교원자격증 발급 신청 안내 N",
+      "posted": "2026-12-30",
+      "pinned": false,
+      "candidate": "2027-01-18",
+      "evidence": "3. 서류 제출 가. 제출기간: 2027.1.4.(월) ~ 2027.1.18.(월) 나. 제출장소: 학생"
+    },
     {
       "url": "https://computer.donga.ac.kr/computer/CMS/Board/Board.do?mCode=MN044&mode=view&mgr_seq=496&board_seq=8523030",
       "title": "2026학년도 창업 장학생 신청 안내 N",
